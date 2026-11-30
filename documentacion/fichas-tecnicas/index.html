@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>Fichas técnicas - CALCULAITOR 3000</title>
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-interior">
+      <a class="volver-cabecera" href="../index.html">← Documentación galénica</a>
+      <div class="marca">📚</div>
+      <h1>Fichas técnicas</h1>
+      <p>Biblioteca de materias primas y productos para formulación magistral</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="intro">
+      <div>
+        <h2>Biblioteca documental</h2>
+        <p>Busca por el nombre del principio activo, excipiente, aceite o materia prima. Abre la ficha original en PDF.</p>
+      </div>
+      <span class="contador" id="contador">Cargando fichas…</span>
+    </section>
+
+    <label class="buscador" for="busqueda">
+      <span aria-hidden="true">⌕</span>
+      <input id="busqueda" type="search" placeholder="Buscar ficha técnica…" autocomplete="off">
+      <button id="limpiar" type="button" aria-label="Limpiar búsqueda" title="Limpiar">×</button>
+    </label>
+
+    <div class="nota">Los documentos se muestran tal como se han recibido. Comprueba siempre la versión, el proveedor y la fecha de cada ficha antes de utilizarla.</div>
+
+    <div id="estado" class="estado" role="status">Cargando biblioteca…</div>
+    <section id="resultados" class="lista" aria-label="Resultados de fichas técnicas"></section>
+
+    <a class="volver" href="../index.html">← Volver a Documentación galénica</a>
+  </main>
+
+  <footer>CALCULAITOR 3000 · Documentación galénica</footer>
+
+  <script src="fichas.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("../../sw.js").catch(error => console.error("Service Worker:", error));
+    }
+  </script>
+</body>
+</html>
