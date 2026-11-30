@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "calculaitor-3000-v4";
+const CACHE_NAME = "calculaitor-3000-v5";
 
 /* =========================
    INSTALACIÓN
